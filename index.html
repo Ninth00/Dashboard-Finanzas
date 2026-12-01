@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Análisis Financiero Personal - Ingresos y Gastos</title>
+
+  <!-- Tipografías modernas para interfaz y cifras tabulares -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Chart.js para gráficas interactivas y animadas -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Resplandores ambientales animados -->
+  <div class="bg-glow bg-glow-top" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-bottom" aria-hidden="true"></div>
+
+  <div class="dashboard-wrapper">
+    <!-- ==================== ENCABEZADO PRINCIPAL ==================== -->
+    <header class="hero-banner animate-in" style="--delay: 0.05s">
+      <div class="hero-content">
+        <div class="hero-title-row">
+          <span class="icon-badge hero-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+              <path d="M22 12A10 10 0 0 0 12 2v10z" />
+            </svg>
+          </span>
+          <h1 id="dashboard-title">Análisis Financiero Personal</h1>
+        </div>
+        <p id="dashboard-subtitle" class="hero-subtitle">
+          [Mes 1], [Mes 2] y [Mes 3] [Año] - Resumen de ingresos, gastos, balance y tendencias
+        </p>
+      </div>
+    </header>
+
+    <!-- ==================== 4 TARJETAS DE RESUMEN (FIJAS) ==================== -->
+    <section class="summary-grid" aria-label="Resumen financiero fijo por mes y general">
+      <!-- Tarjeta Mes 1 -->
+      <article class="card summary-card animate-in" style="--delay: 0.1s">
+        <div class="card-top-accent"></div>
+        <h2 class="summary-label" id="label-mes1">Resumen [Mes 1]</h2>
+        <div class="kpi-dual">
+          <div class="kpi-item">
+            <span class="kpi-tag income-tag">Ingresos</span>
+            <p class="kpi-value mono income-text" id="ingresos-mes1">$0.00</p>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-tag expense-tag">Gastos</span>
+            <p class="kpi-value mono expense-text" id="gastos-mes1">$0.00</p>
+          </div>
+        </div>
+        <div class="balance-pill" id="balance-pill-mes1">
+          <span>Balance neto:</span>
+          <strong class="mono" id="balance-mes1">$0.00 (0.0%)</strong>
+        </div>
+        <div class="summary-breakdown">
+          <p id="fijos-mes1">Gastos fijos: $0.00 (0.0%)</p>
+          <p id="variables-mes1">Gastos variables: $0.00 (0.0%)</p>
+        </div>
+      </article>
+
+      <!-- Tarjeta Mes 2 -->
+      <article class="card summary-card animate-in" style="--delay: 0.15s">
+        <div class="card-top-accent"></div>
+        <h2 class="summary-label" id="label-mes2">Resumen [Mes 2]</h2>
+        <div class="kpi-dual">
+          <div class="kpi-item">
+            <span class="kpi-tag income-tag">Ingresos</span>
+            <p class="kpi-value mono income-text" id="ingresos-mes2">$0.00</p>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-tag expense-tag">Gastos</span>
+            <p class="kpi-value mono expense-text" id="gastos-mes2">$0.00</p>
+          </div>
+        </div>
+        <div class="balance-pill" id="balance-pill-mes2">
+          <span>Balance neto:</span>
+          <strong class="mono" id="balance-mes2">$0.00 (0.0%)</strong>
+        </div>
+        <div class="summary-breakdown">
+          <p id="fijos-mes2">Gastos fijos: $0.00 (0.0%)</p>
+          <p id="variables-mes2">Gastos variables: $0.00 (0.0%)</p>
+        </div>
+      </article>
+
+      <!-- Tarjeta Mes 3 -->
+      <article class="card summary-card animate-in" style="--delay: 0.2s">
+        <div class="card-top-accent"></div>
+        <h2 class="summary-label" id="label-mes3">Resumen [Mes 3]</h2>
+        <div class="kpi-dual">
+          <div class="kpi-item">
+            <span class="kpi-tag income-tag">Ingresos</span>
+            <p class="kpi-value mono income-text" id="ingresos-mes3">$0.00</p>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-tag expense-tag">Gastos</span>
+            <p class="kpi-value mono expense-text" id="gastos-mes3">$0.00</p>
+          </div>
+        </div>
+        <div class="balance-pill" id="balance-pill-mes3">
+          <span>Balance neto:</span>
+          <strong class="mono" id="balance-mes3">$0.00 (0.0%)</strong>
+        </div>
+        <div class="summary-breakdown">
+          <p id="fijos-mes3">Gastos fijos: $0.00 (0.0%)</p>
+          <p id="variables-mes3">Gastos variables: $0.00 (0.0%)</p>
+        </div>
+      </article>
+
+      <!-- Tarjeta Resumen General (Consolidado Trimestral) -->
+      <article class="card summary-card summary-card-general animate-in" style="--delay: 0.25s">
+        <div class="card-top-accent accent-general"></div>
+        <h2 class="summary-label">Resumen General</h2>
+        <div class="kpi-dual">
+          <div class="kpi-item">
+            <span class="kpi-tag income-tag">Ingresos Totales</span>
+            <p class="kpi-value mono income-text" id="ingresos-general">$0.00</p>
+          </div>
+          <div class="kpi-item">
+            <span class="kpi-tag expense-tag">Gastos Totales</span>
+            <p class="kpi-value mono expense-text" id="gastos-general">$0.00</p>
+          </div>
+        </div>
+        <div class="balance-pill" id="balance-pill-general">
+          <span>Ahorro acumulado:</span>
+          <strong class="mono" id="balance-general">$0.00 (0.0%)</strong>
+        </div>
+        <div class="summary-breakdown">
+          <p id="fijos-general">Fijos acumulados: $0.00 (0.0%)</p>
+          <p id="variables-general">Variables acumulados: $0.00 (0.0%)</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== GRÁFICAS COMPARATIVAS FIJAS (POR MES) ==================== -->
+    <section class="fixed-charts-grid animate-in" style="--delay: 0.3s">
+      <!-- Gráfica fija 1: Ingresos vs Gastos por Mes -->
+      <article class="card section-card">
+        <div class="section-header">
+          <span class="section-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23" />
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+          </span>
+          <h2>Ingresos vs. Gastos por Mes</h2>
+        </div>
+        <div class="chart-container chart-fixed">
+          <canvas id="incomeVsExpenseMonthlyChart"></canvas>
+        </div>
+      </article>
+
+      <!-- Gráfica fija 2: Evolución de Mis Gastos (Fijos vs Variables) -->
+      <article class="card section-card">
+        <div class="section-header">
+          <span class="section-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+              <polyline points="16 7 22 7 22 13" />
+            </svg>
+          </span>
+          <h2>Evolución de Mis Gastos</h2>
+        </div>
+        <div class="chart-container chart-fixed">
+          <canvas id="evolutionChart"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== SECCIÓN DINÁMICA UNIFICADA ==================== -->
+    <section class="card section-card dynamic-section animate-in" style="--delay: 0.36s">
+      <div class="dynamic-header">
+        <div class="section-header">
+          <span class="section-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <line x1="3" y1="9" x2="21" y2="9" />
+              <line x1="3" y1="15" x2="21" y2="15" />
+              <line x1="9" y1="9" x2="9" y2="21" />
+            </svg>
+          </span>
+          <h2 id="dynamic-section-title">Detalle General (Acumulado por Categoría)</h2>
+        </div>
+
+        <!-- Barra única de botones que actualiza tablas y gráficas -->
+        <nav class="filter-controls" role="tablist" aria-label="Filtrar movimientos por periodo">
+          <button class="filter-btn active" data-period="general" role="tab" aria-selected="true">
+            General
+          </button>
+          <button class="filter-btn" data-period="mes1" role="tab" aria-selected="false" id="btn-mes1">
+            [Mes 1]
+          </button>
+          <button class="filter-btn" data-period="mes2" role="tab" aria-selected="false" id="btn-mes2">
+            [Mes 2]
+          </button>
+          <button class="filter-btn" data-period="mes3" role="tab" aria-selected="false" id="btn-mes3">
+            [Mes 3]
+          </button>
+        </nav>
+      </div>
+      
+      <p class="filter-hint" id="filter-hint">
+        Vista consolidada: agrupa y suma automáticamente los montos y frecuencias por categoría de los tres meses.
+      </p>
+
+      <!-- Barra de indicadores rápidos del periodo seleccionado -->
+      <div class="period-strip">
+        <div class="strip-box">
+          <span class="strip-label">Ingresos del periodo</span>
+          <strong class="mono income-text" id="strip-ingresos">$0.00 MXN</strong>
+        </div>
+        <div class="strip-box">
+          <span class="strip-label">Gastos del periodo</span>
+          <strong class="mono expense-text" id="strip-gastos">$0.00 MXN</strong>
+        </div>
+        <div class="strip-box">
+          <span class="strip-label">Balance neto del periodo</span>
+          <strong class="mono" id="strip-balance">$0.00 MXN</strong>
+        </div>
+      </div>
+
+      <!-- TABLAS DE INGRESOS Y GASTOS -->
+      <div class="tables-grid">
+        <!-- Tabla 1: Ingresos (Categoría / Fuente, Monto, Frecuencia) -->
+        <div class="table-block">
+          <div class="table-block-header">
+            <h3 id="income-table-title">Ingresos Generales</h3>
+            <span class="table-badge income-badge">Entradas</span>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Categoría / Fuente</th>
+                  <th>Monto (MXN)</th>
+                  <th>Frecuencia</th>
+                </tr>
+              </thead>
+              <tbody id="income-table-body">
+                <!-- Filas dinámicas desde app.js -->
+              </tbody>
+              <tfoot>
+                <tr class="table-total-row">
+                  <td id="income-total-label">Total ingresos</td>
+                  <td class="mono" id="income-total-amount">$0.00</td>
+                  <td id="income-total-freq">0 veces</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tabla 2: Gastos (Categoría, Tipo, Monto, Frecuencia) -->
+        <div class="table-block">
+          <div class="table-block-header">
+            <h3 id="expense-table-title">Gastos Generales</h3>
+            <span class="table-badge expense-badge">Salidas</span>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Categoría</th>
+                  <th>Tipo</th>
+                  <th>Monto (MXN)</th>
+                  <th>Frecuencia</th>
+                </tr>
+              </thead>
+              <tbody id="expense-table-body">
+                <!-- Filas dinámicas desde app.js -->
+              </tbody>
+              <tfoot>
+                <tr class="table-total-row">
+                  <td id="expense-total-label" colspan="2">Total gastos</td>
+                  <td class="mono" id="expense-total-amount">$0.00</td>
+                  <td id="expense-total-freq">0 veces</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- CUADRÍCULA DE 4 GRÁFICAS DINÁMICAS -->
+      <div class="charts-quad-grid">
+        <!-- Gráfica Dinámica 1: Comparativa Ingresos vs Gastos del periodo -->
+        <div class="sub-chart-card">
+          <div class="section-header small-header">
+            <span class="section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="10" width="4" height="10" rx="1" />
+                <rect x="10" y="5" width="4" height="15" rx="1" />
+                <rect x="17" y="13" width="4" height="7" rx="1" />
+              </svg>
+            </span>
+            <h3 id="dynamic-comp-title">Ingresos vs. Gastos (General)</h3>
+          </div>
+          <div class="chart-container chart-dynamic">
+            <canvas id="dynamicComparisonChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Gráfica Dinámica 2: Pastel de Ingresos por Categoría -->
+        <div class="sub-chart-card">
+          <div class="section-header small-header">
+            <span class="section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+                <path d="M22 12A10 10 0 0 0 12 2v10z" />
+              </svg>
+            </span>
+            <h3>Distribución de Ingresos</h3>
+          </div>
+          <div class="chart-container chart-dynamic">
+            <canvas id="incomeDistributionChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Gráfica Dinámica 3: Pastel de Gastos por Categoría -->
+        <div class="sub-chart-card">
+          <div class="section-header small-header">
+            <span class="section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+                <path d="M22 12A10 10 0 0 0 12 2v10z" />
+              </svg>
+            </span>
+            <h3>Distribución de Gastos</h3>
+          </div>
+          <div class="chart-container chart-dynamic">
+            <canvas id="expenseDistributionChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Gráfica Dinámica 4: Dona Fijos vs Variables -->
+        <div class="sub-chart-card">
+          <div class="section-header small-header">
+            <span class="section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3v18" />
+                <path d="M5 8h14" />
+                <path d="m3 14 2-6 2 6a2 2 0 0 1-4 0Z" />
+                <path d="m17 14 2-6 2 6a2 2 0 0 1-4 0Z" />
+              </svg>
+            </span>
+            <h3>Gastos Fijos vs. Variables</h3>
+          </div>
+          <div class="chart-container chart-dynamic">
+            <canvas id="fixedVsVarChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MI ANÁLISIS PERSONAL ==================== -->
+    <section class="card section-card animate-in" style="--delay: 0.42s">
+      <div class="section-header bordered-header">
+        <span class="section-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+        </span>
+        <h2>Mi Análisis Personal</h2>
+      </div>
+
+      <!-- Bloque 1: Descubrimientos -->
+      <div class="analysis-block">
+        <h3 class="analysis-subtitle">
+          <span class="inline-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+          </span>
+          Lo que descubrí sobre mis ingresos y gastos
+        </h3>
+        <blockquote class="insight-quote" id="text-descubrimientos"></blockquote>
+      </div>
+
+      <!-- Bloque 2: Preocupaciones -->
+      <div class="analysis-block">
+        <h3 class="analysis-subtitle">
+          <span class="inline-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+          </span>
+          Mis preocupaciones financieras
+        </h3>
+        <blockquote class="insight-quote" id="text-preocupaciones"></blockquote>
+      </div>
+
+      <!-- Bloque 3: Patrones -->
+      <div class="analysis-block">
+        <h3 class="analysis-subtitle">
+          <span class="inline-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="19" y1="5" x2="5" y2="19" />
+              <circle cx="6.5" cy="6.5" r="2.5" />
+              <circle cx="17.5" cy="17.5" r="2.5" />
+            </svg>
+          </span>
+          Mis patrones de ingresos y gasto
+        </h3>
+        <blockquote class="insight-quote" id="text-patrones"></blockquote>
+      </div>
+
+      <!-- ==================== MIS OBJETIVOS FINANCIEROS ==================== -->
+      <div class="goals-section">
+        <h3 class="goals-heading">Mis objetivos financieros</h3>
+        <div class="goals-grid" id="goals-container"></div>
+      </div>
+
+      <!-- ==================== LO QUE APRENDÍ DE ESTE ANÁLISIS ==================== -->
+      <div class="learning-banner">
+        <div class="learning-header">
+          <span class="inline-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+              <path d="M9 18h6" />
+              <path d="M10 22h4" />
+            </svg>
+          </span>
+          <h3>Lo que aprendí de este análisis</h3>
+        </div>
+        <div class="learning-body" id="text-aprendizaje"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PIE DE PÁGINA ==================== -->
+    <footer class="dashboard-footer animate-in" style="--delay: 0.48s">
+      <p id="footer-text"></p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
