@@ -84,42 +84,34 @@ const TEMPLATE_DATA = {
 
   analisisPersonal: {
     descubrimientos:
-      "Al analizar mis ingresos y gastos de los tres meses, pude observar que Noviembre fue mi mayor mes en ingresos, debido a que me pagaron los préstamos y costos que asumí ($5,500),"
-      +" mi beca ($6,600) y mesada ($2.400) mayoritariamente; y gastos ($1,120.72 de transporte, $2,363.6 de préstamos y $5,525.30 de otros; mayoritariamente)."
-      + " Principalmente, los gastos se deben a compras que hice en Black Friday por las promociones.",
+      "Al analizar mis movimientos de septiembre a noviembre de 2026 (con ingresos totales de $28,002.90 y gastos de $22,925.19), descubrí que noviembre concentró tanto mi mayor flujo de entrada ($14,668.85) como mi mayor nivel de salida ($11,289.73). El repunte de ingresos se debió a la recepción de mi beca ($6,600.00), la recuperación de préstamos y gastos asumidos ($5,500.00) y mi mesada ($2,400.00). Por el lado de las salidas, aunque se reflejan $2,363.60 en préstamos otorgados a terceros —que son capital recuperable—, el verdadero pico de consumo ocurrió en la categoría Otros ($5,525.30) debido a compras aprovechando promociones de Black Friday.",
     preocupaciones:
-      "Me preocupa la volatilidad de mis gastos variables, los cuales observe, fueron el causante de mi déficit en el mes de Septiembre, y a pesar que los controle"
-      +" en Octubre, ascendieron a más de 2 veces que el primer mes en Noviembre. También creo que pude haber ahorrado un poco más si no gastaba \"impulsivamente\" "
-      +"por las ofertas; en cuanto a cifras mi ahorro total hubiera sido de $10,603 aproximadamente.",
+      "Mi principal preocupación es la alta volatilidad de mis gastos variables, los cuales representaron el 69.6% de mis egresos del trimestre ($15,959.78 frente a $6,965.41 de gastos fijos). En septiembre, estos gastos variables ($3,878.69) provocaron un déficit de -$637.78; aunque logré contenerlos en octubre ($2,336.08), en noviembre se dispararon a $9,745.01 —más de 2.5 veces lo registrado en septiembre y el 86.3% del gasto de ese mes—. Este efecto de gastar más al disponer de mayor liquidez redujo mi capacidad de ahorro: de haber evitado las compras impulsivas de noviembre en Otros, mi ahorro acumulado habría pasado de $5,077.71 (18.1%) a $10,603.01.",
     patrones:
-      "En general mis Ingresos recurrentes recaian en mi mesada y el pago de deuda (préstamos que hacia y otros gastos que asumía) representando el 65% de mis "
-      +"ingresos totales del mes. Por otro lado, mis gastos más recurrentes tanto fijos como variables recaían en transporte y comida representando el 40% de mis "
-      +"gastos totales aproximadamente, y mi mayor porcentaje de gastos, que fue variable, fue de otros representando el 32.3% casi una tercera parte de mis gastos"
-      +" totales. Entre patrones positivos puedo decir que ahorraba el 50% de lo que me daban de mesada, así como ahorrar el 100% de los pagos que me debían. Sin "
-      +"embargo pude notar que tiendo a gastar cuando hay ofertas y tengo una cantidad significativa de dinero; siendo algo que debo controlar y mejorar.",
+      "Mis entradas recurrentes dependen principalmente de mi mesada ($6,600.00 en el trimestre) y de la recuperación de pagos de deuda ($11,607.42), conceptos que en conjunto aportan exactamente el 65.0% de mis ingresos totales. En cuanto a egresos, mis necesidades básicas de transporte ($4,483.76) y comida ($4,682.78) —sumando sus componentes fijos y variables— mantienen un comportamiento estable y absorben el 40.0% de mi presupuesto, mientras que la categoría variable Otros concentra el 32.3% ($7,410.29). Como hábitos positivos, destaco mantener el ahorro del 50% de mi mesada y resguardar el 100% de los adeudos que me liquidan, aunque debo corregir la tendencia a relajar mi presupuesto ante descuentos temporales.",
 
     objetivos: [
       {
-        titulo: "Mantener mi ahorro del 50%",
+        titulo: "Blindar mi regla de ahorro (50% mesada / 100% cobros)",
         descripcion:
-          "Seguir manteniendo la mayor cantidad de ahorro posible, sin comprometer mi salud, escuela o salud mental.",
+          "Mantener de forma disciplinada el ahorro del 50% de mi mesada y el 100% de los reembolsos de deuda que reciba, buscando sostener una tasa de ahorro global superior al 25% sin comprometer mi alimentación, estudios ni bienestar.",
       },
       {
-        titulo: "Reducir gastos variables",
+        titulo: "Topar los gastos variables y préstamos a terceros",
         descripcion:
-          "Establecer un límite de gastos variables por mes que puedo ir acumulando, siendo el 25% de mi ahorro mensual.",
+          "Establecer un límite mensual máximo de $1,200.00 para gastos no esenciales (categoría Otros) y acotar el monto destinado a préstamos personales, evitando que el exceso de liquidez en meses con beca se traduzca en compras impulsivas.",
       },
       {
-        titulo: "Empezar a diversificar mi dinero e invertir",
+        titulo: "Diversificar y escalar mis rendimientos financieros",
         descripcion:
-          "No tener mi dinero en una sola cuenta y buscar mayores ganancias con inversiones de poco riesgo, sin comprometer gran parte de mi dinero a esas inversiones.",
+          "Evitar mantener todo mi capital en una sola cuenta a la vista y canalizar mis excedentes hacia instrumentos de renta fija de bajo riesgo, logrando que los $14.98 obtenidos en rendimientos este trimestre crezcan de forma constante.",
       },
     ],
 
     aprendizaje: [
-      "Al hacer el análisis me di cuenta de que no gastaba como creía y que tengo el hábito o custumbre de gastar cuando tengo \"mucho\" y tal vez no debería, que fue lo que se reflejo en mis gastos variables (Otros).",
-      "Sin embargo, pude confirmar que tengo buenos hábitos de ahorro, que se impulsaron más al notar la gran cantidad de gastos variables que podían suceder y no tomaba en cuenta. Al final estoy orgulloso de obtener un balance positivo, a pesar de haber terminado con déficit el primer mes.",
-      "Por último, me percate que como puse en mis objetivos debería de empezar a crear mi portafolio de inversiones, y más aún porque estoy joven lo cual me da una ventaja enorme que es el tiempo.",
+      "Este ejercicio me permitió contrastar mi percepción con los datos reales: aunque tengo una estructura de gastos fijos controlada ($2,321.80 mensuales en promedio), tiendo a flexibilizar demasiado mi presupuesto cuando recibo ingresos extraordinarios, lo cual quedó evidenciado en el salto de gastos variables durante noviembre.",
+      "Al mismo tiempo, confirmé que cuento con una base sólida de disciplina financiera: logré revertir el déficit inicial de septiembre (-$637.78) mediante dos meses consecutivos de superávit en octubre (+$2,336.37) y noviembre (+$3,379.12), cerrando el periodo con un balance neto positivo de +$5,077.71.",
+      "Finalmente, entendí que el siguiente paso natural es poner a trabajar ese ahorro. Aprovechar mi edad y horizonte de tiempo para construir un portafolio diversificado de bajo riesgo me permitirá proteger mi dinero contra compras impulsivas y generar ingresos pasivos cada vez más significativos.",
     ],
   },
 };
